@@ -2248,6 +2248,27 @@ class UnitTests(unittest.TestCase):
         actual = flatten(dic, replace_separators='')
         self.assertEqual(expected, actual)
 
+    def test_unflatten_nested_prefix_issue81(self):
+        """https://github.com/amirziai/flatten/issues/81"""
+        dic = {
+            'field': '',
+            'field.inner.part': '123'
+        }
+        expected = {'field': {'inner': {'part': '123'}}}
+        self.assertEqual(unflatten_list(dic, separator='.'), expected)
+
+        dic_with_hyphen = {
+            'field': '',
+            'field-other': 'val',
+            'field.inner.part': '123'
+        }
+        expected_hyphen = {
+            'field': {'inner': {'part': '123'}},
+            'field-other': 'val'
+        }
+        self.assertEqual(unflatten_list(dic_with_hyphen, separator='.'),
+                         expected_hyphen)
+
 
 if __name__ == '__main__':
     unittest.main()

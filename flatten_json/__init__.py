@@ -381,13 +381,13 @@ def unflatten(flat_dict, separator='_'):
 
         dic[keys[-1]] = value
 
-    list_keys = sorted(flat_dict.keys())
+    list_keys = sorted(flat_dict.keys(), key=lambda k: k.split(separator))
     for i, item in enumerate(list_keys):
         if i != len(list_keys) - 1:
             split_key = item.split(separator)
             next_split_key = list_keys[i + 1].split(separator)
-            if not split_key == next_split_key[:-1]:
-                _unflatten(unflattened_dict, item.split(separator),
+            if not split_key == next_split_key[:len(split_key)]:
+                _unflatten(unflattened_dict, split_key,
                            flat_dict[item])
             else:
                 pass  # if key contained in next key, json will be invalid.
